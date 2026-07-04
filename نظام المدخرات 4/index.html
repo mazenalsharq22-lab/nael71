@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام جمعية المدخرات والتمويل</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        /* ================================================================
+           ألوان مختلفة لكل صفحة
+           ================================================================ */
+        .page-members .page-content { background: linear-gradient(135deg, #1a0a2e, #2d1b69) !important; }
+        .page-members .page-content .stat-card .number { color: #A78BFA !important; }
+        .page-members .page-content .btn-primary { background: linear-gradient(135deg, #8B5CF6, #6D28D9) !important; }
+        .page-members .page-content .table-container .header h3 i { color: #A78BFA !important; }
+        .page-members .page-content .quick-stat.highlight { border-color: rgba(139, 92, 246, 0.3) !important; background: rgba(139, 92, 246, 0.05) !important; }
+        .page-members .page-content .quick-stat.highlight .number { color: #A78BFA !important; }
+        
+        .page-savings .page-content { background: linear-gradient(135deg, #0a1a0a, #0a3a1a) !important; }
+        .page-savings .page-content .stat-card .number { color: #34D399 !important; }
+        .page-savings .page-content .btn-primary { background: linear-gradient(135deg, #34D399, #059669) !important; }
+        .page-savings .page-content .table-container .header h3 i { color: #34D399 !important; }
+        .page-savings .page-content .stat-card-mini .icon.success { color: #34D399 !important; }
+        
+        .page-loans .page-content { background: linear-gradient(135deg, #1a120a, #3a220a) !important; }
+        .page-loans .page-content .stat-card .number { color: #FBBF24 !important; }
+        .page-loans .page-content .btn-primary { background: linear-gradient(135deg, #FBBF24, #D97706) !important; }
+        .page-loans .page-content .table-container .header h3 i { color: #FBBF24 !important; }
+        .page-loans .page-content .loan-number { color: #FBBF24 !important; }
+        
+        .page-installments .page-content { background: linear-gradient(135deg, #1a0a0a, #3a0a0a) !important; }
+        .page-installments .page-content .stat-card .number { color: #F87171 !important; }
+        .page-installments .page-content .btn-primary { background: linear-gradient(135deg, #F87171, #DC2626) !important; }
+        .page-installments .page-content .table-container .header h3 i { color: #F87171 !important; }
+        .page-installments .page-content .status-badge.pending { color: #F87171 !important; background: rgba(248, 113, 113, 0.1) !important; }
+        
+        .page-reports .page-content { background: linear-gradient(135deg, #0a0a1a, #0a1a3a) !important; }
+        .page-reports .page-content .stat-card .number { color: #60A5FA !important; }
+        .page-reports .page-content .btn-primary { background: linear-gradient(135deg, #60A5FA, #2563EB) !important; }
+        .page-reports .page-content .report-card .icon.primary { color: #60A5FA !important; }
+        .page-reports .page-content .report-container .header h3 i { color: #60A5FA !important; }
+        
+        .page-settings .page-content { background: linear-gradient(135deg, #1a0a12, #3a0a22) !important; }
+        .page-settings .page-content .stat-card .number { color: #F472B6 !important; }
+        .page-settings .page-content .btn-primary { background: linear-gradient(135deg, #F472B6, #DB2777) !important; }
+        .page-settings .page-content .settings-card h3 i { color: #F472B6 !important; }
+        
+        .page-about .page-content { background: linear-gradient(135deg, #0a121a, #0a2a3a) !important; }
+        .page-about .page-content .stat-card .number { color: #67E8F9 !important; }
+        .page-about .page-content .btn-primary { background: linear-gradient(135deg, #67E8F9, #0891B2) !important; }
+        .page-about .page-content .about-header .logo-big { background: linear-gradient(135deg, #67E8F9, #0891B2) !important; }
+        .page-about .page-content .about-card .icon.primary { color: #67E8F9 !important; }
+
+        .btn-clear {
+            padding: 10px 28px;
+            background: linear-gradient(135deg, #EF4444, #DC2626);
+            border: none;
+            border-radius: 12px;
+            color: white;
+            font-family: var(--font);
+            font-size: 15px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 10px 30px rgba(239, 68, 68, 0.3);
+        }
+        .btn-clear:hover { transform: scale(1.03); box-shadow: 0 15px 40px rgba(239, 68, 68, 0.4); }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================================ -->
+    <!-- خلفية متحركة -->
+    <!-- ============================================================ -->
+    <div class="bg-glow">
+        <div class="glow-orb orb1"></div>
+        <div class="glow-orb orb2"></div>
+        <div class="glow-orb orb3"></div>
+        <div class="glow-orb orb4"></div>
+        <div class="glow-orb orb5"></div>
+        <div class="glow-orb orb6"></div>
+    </div>
+    <div class="bg-particles" id="bgParticles"></div>
+    <div class="bg-grid"></div>
+
+    <!-- ============================================================ -->
+    <!-- صفحة تسجيل الدخول -->
+    <!-- ============================================================ -->
+    <div id="loginPage" class="page active">
+        <div class="login-wrapper">
+            <div class="login-info-side fade-in-up delay-1">
+                <div class="brand">
+                    <div class="logo"><i class="fas fa-university"></i></div>
+                    <div>
+                        <h1>نظام المدخرات</h1>
+                        <span>جمعية المدخرات والتمويل</span>
+                    </div>
+                </div>
+                <div class="hero-text">
+                    <h2>إدارة <span class="highlight">مدخراتك</span><br>و<span class="highlight">تمويلاتك</span> بكل سهولة</h2>
+                    <p>نظام متكامل لإدارة المدخرات والتمويل والأقساط</p>
+                </div>
+                <div class="features">
+                    <div class="feature-item"><div class="icon primary"><i class="fas fa-users"></i></div><div class="text"><strong>إدارة الأعضاء</strong> إضافة وتعديل وحذف</div></div>
+                    <div class="feature-item"><div class="icon success"><i class="fas fa-coins"></i></div><div class="text"><strong>نظام المدخرات</strong> إيداع وسحب تلقائي</div></div>
+                    <div class="feature-item"><div class="icon warning"><i class="fas fa-hand-holding-usd"></i></div><div class="text"><strong>نظام التمويل</strong> تمويل مع جدولة الأقساط</div></div>
+                    <div class="feature-item"><div class="icon danger"><i class="fas fa-chart-bar"></i></div><div class="text"><strong>التقارير</strong> تقارير متقدمة ورسوم بيانية</div></div>
+                </div>
+            </div>
+            <div class="login-card fade-in-up delay-2">
+                <div class="card-header">
+                    <div class="avatar"><i class="fas fa-user-shield"></i></div>
+                    <h2>مرحباً بك</h2>
+                    <p>سجل دخولك للوصول إلى لوحة التحكم</p>
+                </div>
+                <div id="loginAlert" class="alert"></div>
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label>اسم المستخدم</label>
+                        <div class="input-wrapper">
+                            <span class="input-icon"><i class="fas fa-user"></i></span>
+                            <input type="text" id="username" placeholder="أدخل اسم المستخدم" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>كلمة المرور</label>
+                        <div class="input-wrapper">
+                            <span class="input-icon"><i class="fas fa-lock"></i></span>
+                            <input type="password" id="password" placeholder="أدخل كلمة المرور" required>
+                            <button type="button" class="toggle-password" onclick="togglePassword()">
+                                <i class="fas fa-eye" id="toggleIcon"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="form-options">
+                        <label class="checkbox-container"><input type="checkbox" id="rememberMe"><span class="checkmark"></span> تذكرني</label>
+                        <a href="#" class="forgot-link" onclick="showForgotPassword()">نسيت كلمة المرور؟</a>
+                    </div>
+                    <button type="submit" class="login-btn" id="loginBtn">
+                        <span class="btn-text">تسجيل الدخول</span>
+                        <span class="btn-icon"><i class="fas fa-arrow-left"></i></span>
+                    </button>
+                </form>
+                <div class="default-user">
+                    <p>المستخدم الافتراضي للتجربة</p>
+                    <div class="credentials"><span>👤 admin</span><span>🔑 admin123</span></div>
+                </div>
+                <div class="developer-credit">
+                    <p>برمجة وتطوير: <span>مازن عبد المعز</span></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- لوحة التحكم -->
+    <!-- ============================================================ -->
+    <div id="dashboardPage" class="page">
+        <div class="app-container">
+            <!-- الشريط الجانبي -->
+            <aside class="sidebar" id="sidebar">
+                <div class="sidebar-brand">
+                    <div class="logo"><i class="fas fa-university"></i></div>
+                    <h2>نظام <span>المدخرات</span></h2>
+                </div>
+                <nav class="sidebar-nav">
+                    <a href="#" class="active" data-page="dashboard" onclick="navigateTo('dashboard')"><i class="fas fa-th-large"></i> لوحة التحكم</a>
+                    <a href="#" data-page="members" onclick="navigateTo('members')"><i class="fas fa-users"></i> الأعضاء <span class="badge" id="membersCount">0</span></a>
+                    <a href="#" data-page="savings" onclick="navigateTo('savings')"><i class="fas fa-coins"></i> المدخرات</a>
+                    <a href="#" data-page="loans" onclick="navigateTo('loans')"><i class="fas fa-hand-holding-usd"></i> التمويلات <span class="badge" id="loansCount">0</span></a>
+                    <a href="#" data-page="installments" onclick="navigateTo('installments')"><i class="fas fa-credit-card"></i> الأقساط</a>
+                    <a href="#" data-page="reports" onclick="navigateTo('reports')"><i class="fas fa-chart-bar"></i> التقارير</a>
+                    <a href="#" data-page="settings" onclick="navigateTo('settings')"><i class="fas fa-cog"></i> الإعدادات</a>
+                    <a href="#" data-page="about" onclick="navigateTo('about')"><i class="fas fa-info-circle"></i> عن النظام</a>
+                </nav>
+                <div class="sidebar-footer">
+                    <div class="user-card">
+                        <div class="avatar" id="userAvatar">م</div>
+                        <div><span class="name" id="userName">مدير النظام</span><span class="role" id="userRole">مدير</span></div>
+                    </div>
+                    <button class="logout-btn" onclick="logout()"><i class="fas fa-sign-out-alt"></i> تسجيل الخروج</button>
+                </div>
+            </aside>
+
+            <!-- المحتوى الرئيسي -->
+            <main class="main-content" id="mainContent">
+                <header class="main-header">
+                    <div class="header-left">
+                        <button class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></button>
+                        <h1 class="page-title" id="pageTitle">لوحة <span class="highlight">التحكم</span></h1>
+                    </div>
+                    <div class="header-right">
+                        <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()"><i class="fas fa-moon"></i></button>
+                        <span class="date" id="currentDate"></span>
+                        <button class="back-btn" id="backBtn" onclick="goBack()" style="display:none;">
+                            <i class="fas fa-arrow-right"></i> العودة
+                        </button>
+                    </div>
+                </header>
+                <div id="pageContent" class="page-content">
+                    <!-- سيتم تحميل المحتوى ديناميكياً -->
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- المودالات -->
+    <!-- ============================================================ -->
+    <div class="modal-overlay" id="memberModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="memberModalTitle">إضافة عضو جديد</h2>
+                <button class="modal-close" onclick="closeMemberModal()"><i class="fas fa-times"></i></button>
+            </div>
+            <form id="memberForm">
+                <div class="form-grid">
+                    <div class="form-group"><label>رقم العضو <span class="required">*</span></label><input type="text" id="fNumber" required></div>
+                    <div class="form-group"><label>الاسم الكامل <span class="required">*</span></label><input type="text" id="fName" required></div>
+                    <div class="form-group"><label>رقم الهاتف</label><input type="tel" id="fPhone"></div>
+                    <div class="form-group"><label>رقم الهوية</label><input type="text" id="fId"></div>
+                    <div class="form-group full"><label>العنوان</label><input type="text" id="fAddress"></div>
+                    <div class="form-group full"><label>ملاحظات</label><textarea id="fNotes" rows="2"></textarea></div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn-save">حفظ</button>
+                        <button type="button" class="btn-cancel" onclick="closeMemberModal()">إلغاء</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="savingsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>عملية مدخرات جديدة</h2>
+                <button class="modal-close" onclick="closeSavingsModal()"><i class="fas fa-times"></i></button>
+            </div>
+            <form id="savingsForm">
+                <div class="form-group"><label>العضو <span class="required">*</span></label><select id="sMember" required><option value="">اختر العضو</option></select></div>
+                <div class="form-group"><label>نوع العملية <span class="required">*</span></label><select id="sType" required><option value="deposit">إيداع</option><option value="withdraw">سحب</option></select></div>
+                <div class="form-group"><label>المبلغ <span class="required">*</span></label><input type="number" id="sAmount" min="0.01" step="0.01" required></div>
+                <div class="form-group"><label>الرصيد الحالي</label><div class="current-balance" id="currentBalance">0.00 ريال</div></div>
+                <div class="form-actions">
+                    <button type="submit" class="btn-save">حفظ</button>
+                    <button type="button" class="btn-cancel" onclick="closeSavingsModal()">إلغاء</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="loanModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>تمويل جديد</h2>
+                <button class="modal-close" onclick="closeLoanModal()"><i class="fas fa-times"></i></button>
+            </div>
+            <form id="loanForm">
+                <div class="form-group"><label>العضو <span class="required">*</span></label><select id="lMember" required><option value="">اختر العضو</option></select></div>
+                <div class="form-group"><label>مبلغ التمويل <span class="required">*</span></label><input type="number" id="lAmount" min="0.01" step="0.01" required></div>
+                <div class="form-group"><label>عدد الأقساط <span class="required">*</span></label><input type="number" id="lInstallments" min="1" required></div>
+                <div class="form-group"><label>نسبة الفائدة %</label><input type="number" id="lInterest" value="0" step="0.1"></div>
+                <div class="form-group"><label>قيمة القسط</label><div class="installment-preview" id="installmentAmount">0.00 ريال</div></div>
+                <div class="form-actions">
+                    <button type="submit" class="btn-save">حفظ</button>
+                    <button type="button" class="btn-cancel" onclick="closeLoanModal()">إلغاء</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- مودال عرض كشف حساب العضو -->
+    <!-- ============================================================ -->
+    <div class="modal-overlay" id="statementModal">
+        <div class="modal-content" style="max-width: 750px;">
+            <div class="modal-header">
+                <h2>📊 كشف حساب العضو</h2>
+                <button class="modal-close" onclick="document.getElementById('statementModal').classList.remove('show')"><i class="fas fa-times"></i></button>
+            </div>
+            <div id="statementContent" style="padding: 10px;">
+                <!-- سيتم تعبئتها ديناميكياً -->
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
